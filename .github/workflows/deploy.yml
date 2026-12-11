@@ -1,39 +1,35 @@
-# Builds the shop and deploys it to its S3 website bucket (Garage): on every push to main, by hand, and
-# by Commercus (workflow_dispatch) shortly after the catalogue changes in the admin. Until then the
-# pages refresh themselves in the browser; the hourly build is only a fallback. Pull requests are only
-# built.
+# Builds the shop and publishes it to Commercus, which serves it on the shop's domain: on every push
+# to main, when Commercus asks for a rebuild after the catalogue changed (workflow_dispatch, with its
+# build_id), and once a day as a fallback. Until a rebuild is live, the pages refresh themselves in
+# the browser. Pull requests are only built.
 #
-# Repository settings:
-#   variables: SITE_URL (https:// and the shop's domain, which is the shop), S3_BUCKET (the shop's
-#              domain), optionally S3_ENDPOINT
-#   secrets:   S3_ACCESS_KEY, S3_SECRET_KEY (a key for this bucket only)
-# Without the S3 key the shop is only built, and without S3_BUCKET the hourly build is skipped.
-# On Forgejo, .forgejo/workflows/deploy.yml does the same and this file is ignored.
+# No secrets: the deploy job's OIDC token (id-token: write) tells Commercus which repository this
+# is, and Commercus accepts it only from this file on the default branch. Repository variables,
+# set by Commercus' provisioning:
+#   SITE_URL               https:// and the shop's domain, which is the shop
+#   COMMERCUS_PUBLISH_URL  optional; default https://api.commercus.nl/api/v1/publish
 name: deploy
 on:
   push:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 3 * * *"
   workflow_dispatch:
-concurrency:
-  group: deploy-${{ github.ref }}
-  cancel-in-progress: false
+    inputs:
+      build_id:
+        description: The rebuild Commercus asked for (set by Commercus; leave empty by hand)
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
-  deploy:
-    if: github.event_name != 'schedule' || vars.S3_BUCKET != ''
+  build:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       SITE_URL: ${{ vars.SITE_URL }}
-      S3_BUCKET: ${{ vars.S3_BUCKET }}
-      AWS_ENDPOINT_URL: ${{ vars.S3_ENDPOINT || 'https://s3.ruddur.cloud' }}
-      AWS_DEFAULT_REGION: garage
-      AWS_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_KEY }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -42,6 +38,38 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Deploy
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && env.AWS_ACCESS_KEY_ID != '' && env.S3_BUCKET != ''
+      - name: Check the build against Commercus' rules
+        run: npx --no commercus-storefront publish dist --dry-run
+
+  # The default branch only: Commercus takes no other. A scheduled run is always on it (and its event
+  # names no repository).
+  deploy:
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # One deploy at a time, and a running one is never cancelled; a newer run waits for it.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      COMMERCUS_PUBLISH_URL: ${{ vars.COMMERCUS_PUBLISH_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish
         run: npm run deploy
+      # Tells Commercus this build failed, also when npm ci did not get as far as installing the bin.
+      - name: Report the failure
+        if: failure()
+        run: npx --yes --package=@commercus/storefront@^0.3.0 -- commercus-storefront report-failure
