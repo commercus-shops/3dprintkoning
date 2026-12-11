@@ -3,10 +3,29 @@
 De site praat met Commercus via [`@commercus/storefront`](https://github.com/commercus/storefront),
 nooit met eigen `fetch`-code.
 
+De API staat op het eigen domein van de winkel, onder `/api/v1/storefront`. Commercus herkent de
+winkel aan dat domein: er is geen sleutel, en de browser praat met dezelfde site (geen CORS).
+
 ## Bij het bouwen
 
-`src/lib/catalog.ts` leest de producten, hun details en de categorieën, en `getStaticPaths` maakt er
-pagina's van. Zonder sleutel of zonder API bouwt de site zonder producten.
+`src/lib/catalog.ts` leest de producten, hun details en de categorieën van het domein in `SITE_URL`
+(`createStorefront({ origin: SITE_URL, storage: null })`), en `getStaticPaths` maakt er pagina's van.
+Zonder `SITE_URL`, of zolang het domein nog niet antwoordt, bouwt de site zonder producten; de
+pagina's vullen zich dan in de browser.
+
+## Lokaal ontwikkelen
+
+`npm run dev` stuurt `/api` door naar de winkel (de `commercus()`-integratie in `astro.config.mjs`):
+naar `COMMERCUS_SHOP_URL`, en anders naar `SITE_URL`. Zo werkt de site op <http://localhost:4321>
+net als live. Cookies, inloggegevens en `Origin` gaan niet mee, net als live.
+
+- Een Commercus-backend op je eigen machine kent de winkel als `<slug>.localhost`:
+  `COMMERCUS_SHOP_URL=http://<slug>.localhost:8080`.
+- Staging kent de winkel als `<slug>.commercus.ruddur.cloud` (alleen de API):
+  `COMMERCUS_SHOP_URL=https://<slug>.commercus.ruddur.cloud`.
+
+De productpagina's zelf komen ook in `npm run dev` van `SITE_URL`; de islands verversen ze daarna
+via de doorgestuurde API.
 
 ## In de browser (islands)
 
@@ -23,6 +42,9 @@ const { cart, count, add, update, remove, checkout } = useCart(storefront());
 | `usePrices(shop, ids)` | Prijs en voorraad van vandaag per variant |
 | `useOrder(shop, id, token)` | De bestelling op de bedankpagina |
 | `shop.downloadInvoice(id, token)` | De factuur als pdf |
+| `shop.invoiceUrl(id, token)` | Een gewone link naar de factuur |
 
 Prijzen zijn in euro's, inclusief btw (`formatPrice` maakt er `€ 12,50` van). Een fout is een
-`StorefrontError`; `error.outOfStock` betekent: niet genoeg op voorraad.
+`StorefrontError` met `status`, `code` (bijvoorbeeld `OUT_OF_STOCK`, `NOT_FOUND`, `RATE_LIMITED`) en
+`detail` (Engels, voor ontwikkelaars; toon bezoekers een eigen tekst). `error.outOfStock` betekent:
+niet genoeg op voorraad; `error.rateLimited`: even te veel verzoeken, probeer het zo opnieuw.
