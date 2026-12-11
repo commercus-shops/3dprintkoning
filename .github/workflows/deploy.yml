@@ -4,8 +4,8 @@
 # built.
 #
 # Repository settings:
-#   variables: PUBLIC_COMMERCUS_KEY (the shop's pk_…), S3_BUCKET (the shop's domain), SITE_URL,
-#              optionally PUBLIC_COMMERCUS_API and S3_ENDPOINT
+#   variables: SITE_URL (https:// and the shop's domain, which is the shop), S3_BUCKET (the shop's
+#              domain), optionally S3_ENDPOINT
 #   secrets:   S3_ACCESS_KEY, S3_SECRET_KEY (a key for this bucket only)
 # Without the S3 key the shop is only built, and without S3_BUCKET the hourly build is skipped.
 # On Forgejo, .forgejo/workflows/deploy.yml does the same and this file is ignored.
@@ -28,8 +28,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      PUBLIC_COMMERCUS_API: ${{ vars.PUBLIC_COMMERCUS_API || 'https://api.commercus.nl' }}
-      PUBLIC_COMMERCUS_KEY: ${{ vars.PUBLIC_COMMERCUS_KEY }}
       SITE_URL: ${{ vars.SITE_URL }}
       S3_BUCKET: ${{ vars.S3_BUCKET }}
       AWS_ENDPOINT_URL: ${{ vars.S3_ENDPOINT || 'https://s3.ruddur.cloud' }}
