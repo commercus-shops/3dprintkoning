@@ -5,10 +5,16 @@ import { catalog } from "../../lib/catalog";
 
 const { products, categories } = await catalog();
 ---
-<Base title="Producten">
-  <h1>Producten</h1>
+<Base title="Onze prints">
+  <section class="page-intro">
+    <h1>Onze prints</h1>
+    <p>Ontdek de leukste creaties. Kies je favoriet en bekijk welke uitvoeringen beschikbaar zijn.</p>
+  </section>
   {categories.length > 0 && (
-    <nav class="categories">{categories.filter((c) => !c.parent).map((c) => <a href={`/categorie/${c.slug}/`}>{c.name}</a>)}</nav>
+    <nav class="categories" aria-label="Filter op categorie">
+      <a href="/producten/" aria-current="page">Alles</a>
+      {categories.filter((c) => !c.parent).map((c) => <a href={`/categorie/${c.slug}/`}>{c.name}</a>)}
+    </nav>
   )}
-  <ProductGrid client:idle initial={products} empty="Er staan nog geen producten in de winkel. Kom snel terug!" />
+  <ProductGrid client:idle initial={products} empty="Er staan nog geen prints in de winkel. Kom snel terug!" />
 </Base>

@@ -22,7 +22,7 @@ export default function ThankYou() {
             </tr>
           ))}
         </tbody>
-        <tfoot><tr><th>Totaal (incl. verzending en btw)</th><th class="amount">{formatPrice(order.totalGross)}</th></tr></tfoot>
+        <tfoot><tr><th>Totaal (incl. eventuele bezorgkosten en btw)</th><th class="amount">{formatPrice(order.totalGross)}</th></tr></tfoot>
       </table>
       <button type="button" class="secondary" onClick={() => shop.downloadInvoice(id, token).catch(() => alert("De factuur is er nog niet; probeer het zo nog eens."))}>
         Factuur downloaden

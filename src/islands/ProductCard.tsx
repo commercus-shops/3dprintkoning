@@ -12,6 +12,7 @@ export default function ProductCard({ product }: { product: ProductSummary }) {
       <span class="title">{product.title}</span>
       <span class="price">vanaf {formatPrice(product.priceFrom)}</span>
       {!product.available && <span class="soldout">Uitverkocht</span>}
+      <span class="card-action">Bekijk print <span aria-hidden="true">→</span></span>
     </a>
   );
 }
