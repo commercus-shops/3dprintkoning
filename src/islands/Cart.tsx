@@ -18,13 +18,13 @@ export default function Cart() {
       await checkout();
     } catch {
       setBusy(false);
-      alert("Afrekenen lukte niet. Probeer het opnieuw.");
+      alert("Bestellen lukte niet. Probeer het opnieuw.");
     }
   }
 
   return (
-    <div>
-      <table class="lines">
+    <div class="cart-panel">
+      <div class="cart-table-wrap"><table class="lines">
         <thead><tr><th>Artikel</th><th>Aantal</th><th class="amount">Bedrag</th><th /></tr></thead>
         <tbody>
           {cart.lines.map((line) => (
@@ -43,9 +43,9 @@ export default function Cart() {
           ))}
         </tbody>
         <tfoot><tr><th colSpan={2}>Subtotaal</th><th class="amount">{formatPrice(cart.subtotal)}</th><th /></tr></tfoot>
-      </table>
-      <p class="note">Verzendkosten en betalen regel je in de volgende stap, bij de beveiligde checkout.</p>
-      <button type="button" onClick={pay} disabled={!cart.ready || busy}>Afrekenen</button>
+      </table></div>
+      <p class="note">In de volgende stap rond je je bestelling veilig af. Controleer daar de beschikbare betaal- en aflevermogelijkheden.</p>
+      <button type="button" onClick={pay} disabled={!cart.ready || busy}>Verder met bestellen →</button>
     </div>
   );
 }

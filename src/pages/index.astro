@@ -4,19 +4,44 @@ import Base from "../layouts/Base.astro";
 import { catalog } from "../lib/catalog";
 import { shop } from "../shop.config";
 
-const { products } = await catalog();
+const { products, categories } = await catalog();
+const topCategories = categories.filter((c) => !c.parent);
 ---
 <Base>
   <section class="hero">
-    <h1>{shop.name}</h1>
-    <p class="tagline">{shop.tagline}</p>
-    <p>
-      Unieke 3D-geprinte modellen: figuren, gadgets en onderdelen, op bestelling geprint in de kleur
-      en het materiaal dat jij kiest.
-    </p>
-    <p>Kies je model, je kleur en je maat: we printen het voor je en sturen het naar je toe.</p>
+    <div class="hero-copy">
+      <p class="hero-kicker">Welkom bij De 3D Printkoning</p>
+      <h1>De leukste prints<br class="desktop-break" /> <em>van het land!</em></h1>
+      <p class="hero-lead">Van coole figuren en fidgets tot unieke cadeautjes. Met plezier gemaakt, laag voor laag.</p>
+      <a class="button" href="/producten/">Bekijk onze prints <span aria-hidden="true">→</span></a>
+      <p class="hero-note">Lokaal ophalen of afleveren op afspraak.</p>
+    </div>
+    <div class="hero-art">
+      <img src="/brand/logo-hoofd.webp" alt="De 3D Printkoning – De leukste prints van het land!" width="1012" height="672" fetchpriority="high" />
+    </div>
   </section>
-  <section>
-    <ProductGrid client:idle initial={products} limit={shop.featured} heading="Uitgelicht" more={{ href: "/producten/", label: "Alle producten →" }} />
+  {topCategories.length > 0 && (
+    <section class="section-block" aria-labelledby="categorieen">
+      <div class="section-head"><h2 id="categorieen">Wat zoek je?</h2><a href="/producten/">Alle prints →</a></div>
+      <nav class="categories categories-home" aria-label="Productcategorieën">
+        {topCategories.map((c) => <a href={`/categorie/${c.slug}/`}>{c.name}<span aria-hidden="true">→</span></a>)}
+      </nav>
+    </section>
+  )}
+  <section class="section-block" aria-labelledby="prints">
+    <div class="section-head"><h2 id="prints">Ontdek onze prints</h2><a href="/producten/">Bekijk alles →</a></div>
+    <ProductGrid client:idle initial={products} limit={shop.featured} empty="We vullen onze winkel met nieuwe prints. Kijk binnenkort nog eens!" />
+  </section>
+  <section class="how section-block" aria-labelledby="bestellen">
+    <h2 id="bestellen">Zo werkt bestellen</h2>
+    <ol class="steps">
+      <li><span class="step-number">1</span><div><h3>Kies je print</h3><p>Bekijk de modellen en kies je favoriete uitvoering.</p></div></li>
+      <li><span class="step-number">2</span><div><h3>Plaats je bestelling</h3><p>Doe alles in je winkelwagen en rond je bestelling af.</p></div></li>
+      <li><span class="step-number">3</span><div><h3>Ophalen of afleveren</h3><p>We spreken af wanneer je jouw prints krijgt.</p></div></li>
+    </ol>
+  </section>
+  <section class="maker section-block">
+    <img src="/brand/beeldmerk.webp" alt="" width="112" height="112" loading="lazy" />
+    <div><h2>Een jonge maker met grote ideeën</h2><p>Bij De 3D Printkoning draait alles om creativiteit en plezier in maken.</p><a href="/over-ons/">Leer ons kennen →</a></div>
   </section>
 </Base>
