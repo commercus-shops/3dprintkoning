@@ -48,3 +48,7 @@ Prijzen zijn in euro's, inclusief btw (`formatPrice` maakt er `€ 12,50` van). 
 `StorefrontError` met `status`, `code` (bijvoorbeeld `OUT_OF_STOCK`, `NOT_FOUND`, `RATE_LIMITED`) en
 `detail` (Engels, voor ontwikkelaars; toon bezoekers een eigen tekst). `error.outOfStock` betekent:
 niet genoeg op voorraad; `error.rateLimited`: even te veel verzoeken, probeer het zo opnieuw.
+
+Een variant kan een eigen afbeelding hebben (`variant.imageId`, een van de afbeeldingen van het
+product, ingesteld in de Commercus-admin). `imagesFor(product, variant)` geeft de galerij met die
+afbeelding vooraan; `ProductView` gebruikt het, zodat de foto meeloopt met de gekozen kleur.

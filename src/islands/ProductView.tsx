@@ -1,4 +1,4 @@
-import { type Product, StorefrontError } from "@commercus/storefront";
+import { imagesFor, type Product, StorefrontError, type Variant } from "@commercus/storefront";
 import { useEffect, useState } from "preact/hooks";
 import { storefront } from "../lib/storefront";
 import VariantPicker from "./VariantPicker";
@@ -18,14 +18,17 @@ async function render(markdown: string | null | undefined): Promise<string> {
 }
 
 /**
- * A product page: gallery, title, the variant choice and the description. Built into the page, then
- * checked against the API in the browser, so a change in the admin shows before the next build and a
- * product that was removed says so instead of being sold.
+ * A product page: gallery, title, the variant choice and the description. The gallery starts with
+ * the chosen variant's own image, where it has one (a colour's photo or render). Built into the page,
+ * then checked against the API in the browser, so a change in the admin shows before the next build
+ * and a product that was removed says so instead of being sold.
  */
 export default function ProductView({ initial, descriptionHtml }: Props) {
   const [product, setProduct] = useState(initial);
   const [description, setDescription] = useState(descriptionHtml);
   const [gone, setGone] = useState(false);
+  // The variant the visitor chose: its own image leads the gallery.
+  const [chosen, setChosen] = useState<Variant | undefined>(initial.variants[0]);
 
   useEffect(() => {
     if (!descriptionHtml && initial.description) render(initial.description).then(setDescription, () => {});
@@ -52,7 +55,7 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
     <article class="product">
       <div class="gallery">
         {product.images.length > 0 ? (
-          product.images.map((image, i) => (
+          imagesFor(product, chosen).map((image, i) => (
             <img key={image.url} src={image.url} alt={image.alt ?? product.title} width={image.width} height={image.height} loading={i === 0 ? "eager" : "lazy"} />
           ))
         ) : (
@@ -61,7 +64,7 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
       </div>
       <div>
         <h1>{product.title}</h1>
-        <VariantPicker key={product.variants.map((v) => v.id).join(",")} product={product} />
+        <VariantPicker key={product.variants.map((v) => v.id).join(",")} product={product} onChoose={setChosen} />
         <div class="description" dangerouslySetInnerHTML={{ __html: description }} />
       </div>
     </article>

@@ -1,13 +1,14 @@
-import { formatPrice, type Product, StorefrontError } from "@commercus/storefront";
+import { formatPrice, type Product, StorefrontError, type Variant } from "@commercus/storefront";
 import { useCart, usePrices } from "@commercus/storefront/hooks/preact";
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { storefront } from "../lib/storefront";
 
 /**
  * The product page's choice: a value per option, then the chosen variant's price and stock, live
- * from the API (the page may be hours old), and the button that puts it in the cart.
+ * from the API (the page may be hours old), and the button that puts it in the cart. [onChoose] hears
+ * every variant chosen, so the page can show its image.
  */
-export default function VariantPicker({ product }: { product: Product }) {
+export default function VariantPicker({ product, onChoose }: { product: Product; onChoose?: (variant: Variant) => void }) {
   const shop = storefront();
   const { add } = useCart(shop);
   const prices = usePrices(shop, product.variants.map((v) => v.id));
@@ -17,6 +18,9 @@ export default function VariantPicker({ product }: { product: Product }) {
   const [busy, setBusy] = useState(false);
 
   const variant = product.variants.find((v) => v.optionValues.every((value, i) => value === values[i])) ?? product.variants[0];
+  useEffect(() => {
+    if (variant) onChoose?.(variant);
+  }, [variant?.id]);
   if (!variant) return <p>Dit product is nu niet te koop.</p>;
   const live = prices.data?.[variant.id];
   const available = live ? live.available : variant.available;
