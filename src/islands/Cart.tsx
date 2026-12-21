@@ -1,4 +1,4 @@
-import { formatPrice } from "@commercus/storefront";
+import { formatPrice, StorefrontError } from "@commercus/storefront";
 import { useCart } from "@commercus/storefront/hooks/preact";
 import { useState } from "preact/hooks";
 import { storefront } from "../lib/storefront";
@@ -16,9 +16,12 @@ export default function Cart() {
     setBusy(true);
     try {
       await checkout();
-    } catch {
+    } catch (e) {
       setBusy(false);
-      alert("Bestellen lukte niet. Probeer het opnieuw.");
+      // On the shop's preview (<slug>.commercus.store) Commercus takes no orders: say so, instead of "try again".
+      alert(e instanceof StorefrontError && e.code === "PREVIEW_CHECKOUT"
+        ? "Bestellen kan niet in de voorbeeldweergave. Open de winkel om te bestellen."
+        : "Bestellen lukte niet. Probeer het opnieuw.");
     }
   }
 
