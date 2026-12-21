@@ -52,3 +52,8 @@ niet genoeg op voorraad; `error.rateLimited`: even te veel verzoeken, probeer he
 Een variant kan een eigen afbeelding hebben (`variant.imageId`, een van de afbeeldingen van het
 product, ingesteld in de Commercus-admin). `imagesFor(product, variant)` geeft de galerij met die
 afbeelding vooraan; `ProductView` gebruikt het, zodat de foto meeloopt met de gekozen kleur.
+
+Een product kan een 360°-weergave hebben (`product.spins`): beelden rondom het product, per variant
+of voor het hele product, gemaakt door een koppeling zoals Printstudio. `spinFor(product, variant)`
+geeft die van de gekozen variant, anders die van het product. `ProductView` toont hem met het eiland
+`Spin` na de eerste foto; een bezoeker draait hem door te slepen, te vegen of met de pijltjestoetsen.

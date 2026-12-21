@@ -1,6 +1,7 @@
-import { imagesFor, type Product, StorefrontError, type Variant } from "@commercus/storefront";
+import { imagesFor, type Product, spinFor, StorefrontError, type Variant } from "@commercus/storefront";
 import { useEffect, useState } from "preact/hooks";
 import { storefront } from "../lib/storefront";
+import Spin from "./Spin";
 import VariantPicker from "./VariantPicker";
 
 interface Props {
@@ -19,7 +20,8 @@ async function render(markdown: string | null | undefined): Promise<string> {
 
 /**
  * A product page: gallery, title, the variant choice and the description. The gallery starts with
- * the chosen variant's own image, where it has one (a colour's photo or render). Built into the page,
+ * the chosen variant's own image, where it has one (a colour's photo or render), and shows its 360°
+ * view after it, the variant's own or else the product's. Built into the page,
  * then checked against the API in the browser, so a change in the admin shows before the next build
  * and a product that was removed says so instead of being sold.
  */
@@ -43,6 +45,9 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
     );
   }, [initial.slug]);
 
+  const spin = spinFor(product, chosen);
+  const images = imagesFor(product, chosen);
+
   if (gone) {
     return (
       <article>
@@ -54,10 +59,16 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
   return (
     <article class="product">
       <div class="gallery">
-        {product.images.length > 0 ? (
-          imagesFor(product, chosen).map((image, i) => (
-            <img key={image.url} src={image.url} alt={image.alt ?? product.title} width={image.width} height={image.height} loading={i === 0 ? "eager" : "lazy"} />
-          ))
+        {images.length > 0 || spin ? (
+          <>
+            {images.slice(0, 1).map((image) => (
+              <img key={image.url} src={image.url} alt={image.alt ?? product.title} width={image.width} height={image.height} loading="eager" />
+            ))}
+            {spin && <Spin spin={spin} title={product.title} />}
+            {images.slice(1).map((image) => (
+              <img key={image.url} src={image.url} alt={image.alt ?? product.title} width={image.width} height={image.height} loading="lazy" />
+            ))}
+          </>
         ) : (
           <div class="placeholder" aria-hidden="true">✦</div>
         )}

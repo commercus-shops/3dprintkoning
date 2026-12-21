@@ -106,6 +106,10 @@ button.link { display: inline; min-height: 0; padding: .3rem; font-weight: 600; 
 .product > div:last-child { padding: clamp(1rem,3vw,2rem); border-radius: var(--radius); background: white; border: 1px solid var(--line); }
 .gallery { display: grid; gap: .75rem; }
 .gallery img { width: 100%; height: auto; max-height: 68vh; object-fit: contain; background: white; border-radius: var(--radius); border: 1px solid var(--line); }
+.spin { position: relative; cursor: grab; touch-action: pan-y; user-select: none; }
+.spin:active { cursor: grabbing; }
+.spin:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--radius); }
+.spin-badge { position: absolute; top: .6rem; left: .6rem; padding: .1rem .45rem; font-size: .8rem; border-radius: var(--radius); background: rgb(0 0 0 / .6); color: #fff; }
 .buy .price, .product .price { font-size: 1.8rem; font-weight: 850; color: var(--navy); margin: .5rem 0 1rem; }
 label { display: block; margin: .75rem 0; font-weight: 700; }
 select, input[type="number"] { display: block; margin-top: .25rem; padding: .65rem .7rem; font: inherit; color: inherit; background: #fff; border: 1px solid #aebdd0; border-radius: .55rem; min-width: 6rem; min-height: 44px; max-width: 100%; }
