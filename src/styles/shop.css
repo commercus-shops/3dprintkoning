@@ -129,6 +129,44 @@ select, input[type="number"] { display: block; margin-top: .25rem; padding: .65r
 .description img { max-width: 100%; height: auto; }
 .about { align-items: center; background: white; padding: clamp(1.25rem,4vw,3rem); border-radius: var(--radius); border: 1px solid var(--line); }
 .about img { height: auto; border-radius: .75rem; }
+/* The filters beside a product list; behind a button on a narrow screen. */
+.filtered { --handle: var(--navy); display: grid; gap: 1rem; align-items: start; }
+.filtered > * { min-width: 0; }
+.filtered .grid, .filtered .note { margin-top: 0; }
+.filters-panel { display: none; }
+.filters-panel.open { display: block; margin-top: 0.75rem; }
+.filters fieldset { margin: 0 0 1.25rem; padding: 0; border: 0; min-width: 0; }
+.filters legend { padding: 0; margin-bottom: 0.4rem; font-weight: 700; }
+.filters .choice { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.25rem 0; font-weight: 400; cursor: pointer; }
+.filters .choice input { width: 1.1rem; height: 1.1rem; margin: 0; flex-shrink: 0; accent-color: var(--handle); }
+.filters .choice span { overflow-wrap: anywhere; }
+.filters .choice small { margin-left: auto; color: var(--muted); }
+.filters .choice:has(:disabled) { opacity: 0.5; cursor: default; }
+/* Two range inputs on one track: only their handles take the pointer. */
+.range { position: relative; height: 1.75rem; margin: 0 0.1rem; }
+.range::before { content: ""; position: absolute; inset: 50% 0 auto; height: 0.3rem; transform: translateY(-50%); border-radius: 999px; background: linear-gradient(to right, var(--line) var(--from), var(--handle) var(--from) var(--to), var(--line) var(--to)); }
+.range input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; appearance: none; -webkit-appearance: none; pointer-events: none; }
+.range input::-webkit-slider-runnable-track { background: none; }
+.range input::-moz-range-track { background: none; }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 1.35rem; height: 1.35rem; border: 2px solid var(--surface); border-radius: 50%; background: var(--handle); cursor: grab; }
+.range input::-moz-range-thumb { pointer-events: auto; box-sizing: border-box; width: 1.35rem; height: 1.35rem; border: 2px solid var(--surface); border-radius: 50%; background: var(--handle); cursor: grab; }
+.range input:focus-visible { outline: none; }
+.range input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--handle); outline-offset: 2px; }
+.range input:focus-visible::-moz-range-thumb { outline: 3px solid var(--handle); outline-offset: 2px; }
+.range-fields { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+.range-fields input[type="number"] { flex: 1; width: 0; min-width: 0; margin: 0; padding: 0.3rem 0.4rem; min-height: 0; color: var(--text); }
+@media (min-width: 761px) {
+  .filtered { grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; }
+  .filters-toggle { display: none; }
+  .filters-panel, .filters-panel.open { display: block; margin: 0; }
+}
+
+.specs-title { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+.specs { margin: 0 0 1.5rem; }
+.specs div { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; overflow-wrap: anywhere; }
+
 .cart-panel { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(.85rem,3vw,2rem); max-width: 64rem; }
 .cart-table-wrap { overflow-x: auto; }
 table.lines { width: 100%; margin: 1rem 0; border-collapse: collapse; }

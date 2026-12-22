@@ -16,5 +16,5 @@ const { category, products } = Astro.props;
 <Base title={category.name} description={category.description ?? undefined}>
   <h1>{category.name}</h1>
   {category.description && <p>{category.description}</p>}
-  <ProductGrid client:idle initial={products} category={category.slug} empty="Hier staan nog geen producten." />
+  <ProductGrid client:idle initial={products} category={category.slug} filters empty="Hier staan nog geen producten." />
 </Base>

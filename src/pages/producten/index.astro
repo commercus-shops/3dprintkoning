@@ -16,5 +16,5 @@ const { products, categories } = await catalog();
       {categories.filter((c) => !c.parent).map((c) => <a href={`/categorie/${c.slug}/`}>{c.name}</a>)}
     </nav>
   )}
-  <ProductGrid client:idle initial={products} empty="Er staan nog geen prints in de winkel. Kom snel terug!" />
+  <ProductGrid client:idle initial={products} filters empty="Er staan nog geen prints in de winkel. Kom snel terug!" />
 </Base>
