@@ -49,6 +49,13 @@ Prijzen zijn in euro's, inclusief btw (`formatPrice` maakt er `€ 12,50` van). 
 `detail` (Engels, voor ontwikkelaars; toon bezoekers een eigen tekst). `error.outOfStock` betekent:
 niet genoeg op voorraad; `error.rateLimited`: even te veel verzoeken, probeer het zo opnieuw.
 
+In een lijst heeft een product een laagste en een hoogste prijs (`priceFrom`, `priceTo`); `ProductCard`
+zet er alleen "vanaf" voor als die verschillen.
+
+Een verborgen product (ingesteld in de Commercus-admin) staat in geen enkele lijst en krijgt dus ook geen
+eigen pagina bij het bouwen. Wie de link heeft, ziet het via de 404-pagina (`NotBuiltYet`), die het uit de
+API haalt, en kan het gewoon bestellen.
+
 Een variant kan een eigen afbeelding hebben (`variant.imageId`, een van de afbeeldingen van het
 product, ingesteld in de Commercus-admin). `imagesFor(product, variant)` geeft de galerij met die
 afbeelding vooraan; `ProductView` gebruikt het, zodat de foto meeloopt met de gekozen kleur.

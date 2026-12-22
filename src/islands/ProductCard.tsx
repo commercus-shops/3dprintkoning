@@ -1,6 +1,6 @@
 import { formatPrice, type ProductSummary } from "@commercus/storefront";
 
-/** A product in a list: image, title, the lowest price, and whether it is sold out. */
+/** A product in a list: image, title, its price ("vanaf" when its variants differ), and whether it is sold out. */
 export default function ProductCard({ product }: { product: ProductSummary }) {
   return (
     <a class="card" href={`/producten/${product.slug}/`}>
@@ -10,7 +10,10 @@ export default function ProductCard({ product }: { product: ProductSummary }) {
         <div class="placeholder" aria-hidden="true">✦</div>
       )}
       <span class="title">{product.title}</span>
-      <span class="price">vanaf {formatPrice(product.priceFrom)}</span>
+      <span class="price">
+        {product.priceTo > product.priceFrom && "vanaf "}
+        {formatPrice(product.priceFrom)}
+      </span>
       {!product.available && <span class="soldout">Uitverkocht</span>}
       <span class="card-action">Bekijk print <span aria-hidden="true">→</span></span>
     </a>

@@ -4,7 +4,7 @@ import { useEffect, useState } from "preact/hooks";
 import { storefront } from "../lib/storefront";
 
 /**
- * The product page's choice: a value per option, then the chosen variant's price and stock, live
+ * The product page's choice: a value per option (one with a single value is only named), then the chosen variant's price and stock, live
  * from the API (the page may be hours old), and the button that puts it in the cart. [onChoose] hears
  * every variant chosen, so the page can show its image.
  */
@@ -43,14 +43,18 @@ export default function VariantPicker({ product, onChoose }: { product: Product;
   return (
     <form class="buy" onSubmit={buy}>
       <p class="price">{formatPrice(live?.priceGross ?? variant.priceGross)}</p>
-      {product.options.map((option, i) => (
-        <label key={option.name}>
-          {option.name}
-          <select value={values[i]} onChange={(e) => setValues(values.map((v, j) => (j === i ? (e.target as HTMLSelectElement).value : v)))}>
-            {option.values.map((value) => <option key={value}>{value}</option>)}
-          </select>
-        </label>
-      ))}
+      {product.options.map((option, i) =>
+        option.values.length === 1 ? (
+          <p key={option.name} class="option">{option.name}: {option.values[0]}</p>
+        ) : (
+          <label key={option.name}>
+            {option.name}
+            <select value={values[i]} onChange={(e) => setValues(values.map((v, j) => (j === i ? (e.target as HTMLSelectElement).value : v)))}>
+              {option.values.map((value) => <option key={value}>{value}</option>)}
+            </select>
+          </label>
+        ),
+      )}
       <label>
         Aantal
         <input type="number" min={1} max={99} value={quantity} onInput={(e) => setQuantity(Number((e.target as HTMLInputElement).value) || 1)} />
