@@ -44,7 +44,7 @@ export default function NotBuiltYet() {
       <>
         <h1>{found.category.name}</h1>
         {found.category.description && <p>{found.category.description}</p>}
-        <ProductGrid initial={[]} category={found.category.slug} empty="Hier staan nog geen producten." />
+        <ProductGrid initial={[]} category={found.category.slug} filters empty="Hier staan nog geen producten." />
       </>
     );
   }

@@ -1,4 +1,4 @@
-import { imagesFor, type Product, StorefrontError, type Variant, viewFor } from "@commercus/storefront";
+import { imagesFor, type Product, specsFor, StorefrontError, type Variant, viewFor } from "@commercus/storefront";
 import { useEffect, useState } from "preact/hooks";
 import { storefront } from "../lib/storefront";
 import Model3D from "./Model3D";
@@ -20,7 +20,7 @@ async function render(markdown: string | null | undefined): Promise<string> {
 }
 
 /**
- * A product page: gallery, title, the variant choice and the description. The gallery starts with
+ * A product page: gallery, title, the variant choice, the specifications and the description. The gallery starts with
  * the chosen variant's own image, where it has one (a colour's photo or render). A product with a 3D
  * view (the variant's own or else the product's) gets a switch between "Galerij" and "3D": a model
  * the visitor turns, in the chosen colour, or pictures taken all around it. Built into the page,
@@ -50,6 +50,7 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
 
   const view = viewFor(product, chosen);
   const images = imagesFor(product, chosen);
+  const specs = specsFor(product, chosen);
   // Without pictures, the 3D view is the gallery.
   const in3d = view !== undefined && (mode === "3d" || images.length === 0);
 
@@ -96,6 +97,19 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
       <div>
         <h1>{product.title}</h1>
         <VariantPicker key={product.variants.map((v) => v.id).join(",")} product={product} onChoose={setChosen} />
+        {specs.length > 0 && (
+          <>
+            <h2 class="specs-title">Specificaties</h2>
+            <dl class="specs">
+              {specs.map((spec) => (
+                <div key={spec.name}>
+                  <dt>{spec.name}</dt>
+                  <dd>{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
         <div class="description" dangerouslySetInnerHTML={{ __html: description }} />
       </div>
     </article>

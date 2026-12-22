@@ -52,6 +52,15 @@ niet genoeg op voorraad; `error.rateLimited`: even te veel verzoeken, probeer he
 In een lijst heeft een product een laagste en een hoogste prijs (`priceFrom`, `priceTo`); `ProductCard`
 zet er alleen "vanaf" voor als die verschillen.
 
+Een product kan eigenschappen hebben (`product.properties`: schaal, materiaal, inhoud), die de eigenaar in de
+Commercus-admin invult. `specsFor(product, variant)` geeft de regels voor "Specificaties" op de productpagina:
+de eigenschappen, en de opties met de waarde van de gekozen variant.
+
+`/producten/` en de categoriepagina's hebben filters (`ProductGrid` met `filters`, en `ProductFilters`): op prijs,
+op eigenschappen en op opties. `facetsFor` bepaalt welke filters er zijn en laat weg wat niets oplevert;
+`filterProducts` past ze toe. Een getal krijgt een schuif, een tekst selectievakjes. De keuze staat in het
+adres (`?kleur=goud&prijs=10..25`), dus een link ernaartoe werkt ook. Filteren gebeurt in de browser, op de hele lijst.
+
 Een verborgen product (ingesteld in de Commercus-admin) staat in geen enkele lijst en krijgt dus ook geen
 eigen pagina bij het bouwen. Wie de link heeft, ziet het via de 404-pagina (`NotBuiltYet`), die het uit de
 API haalt, en kan het gewoon bestellen.
