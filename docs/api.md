@@ -57,8 +57,9 @@ eigen pagina bij het bouwen. Wie de link heeft, ziet het via de 404-pagina (`Not
 API haalt, en kan het gewoon bestellen.
 
 Een variant kan een eigen afbeelding hebben (`variant.imageId`, een van de afbeeldingen van het
-product, ingesteld in de Commercus-admin). `imagesFor(product, variant)` geeft de galerij met die
-afbeelding vooraan; `ProductView` gebruikt het, zodat de foto meeloopt met de gekozen kleur.
+product, ingesteld in de Commercus-admin). `imagesFor(product, variant)` geeft de galerij: die
+afbeelding vooraan, dan de afbeeldingen die bij geen variant horen. De afbeeldingen van andere varianten
+staan er niet bij. `ProductView` gebruikt het, zodat de foto meeloopt met de gekozen kleur.
 
 Een product kan een 3D-weergave hebben (`product.views`), per variant of voor het hele product.
 `viewFor(product, variant)` geeft die van de gekozen variant, anders die van het product. Dan krijgt
