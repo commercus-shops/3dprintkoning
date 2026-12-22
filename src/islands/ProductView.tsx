@@ -1,7 +1,8 @@
-import { imagesFor, type Product, spinFor, StorefrontError, type Variant } from "@commercus/storefront";
+import { imagesFor, type Product, StorefrontError, type Variant, viewFor } from "@commercus/storefront";
 import { useEffect, useState } from "preact/hooks";
 import { storefront } from "../lib/storefront";
-import Spin from "./Spin";
+import Model3D from "./Model3D";
+import Orbit from "./Orbit";
 import VariantPicker from "./VariantPicker";
 
 interface Props {
@@ -20,8 +21,9 @@ async function render(markdown: string | null | undefined): Promise<string> {
 
 /**
  * A product page: gallery, title, the variant choice and the description. The gallery starts with
- * the chosen variant's own image, where it has one (a colour's photo or render), and shows its 360°
- * view after it, the variant's own or else the product's. Built into the page,
+ * the chosen variant's own image, where it has one (a colour's photo or render). A product with a 3D
+ * view (the variant's own or else the product's) gets a switch between "Galerij" and "3D": a model
+ * the visitor turns, in the chosen colour, or pictures taken all around it. Built into the page,
  * then checked against the API in the browser, so a change in the admin shows before the next build
  * and a product that was removed says so instead of being sold.
  */
@@ -31,6 +33,7 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
   const [gone, setGone] = useState(false);
   // The variant the visitor chose: its own image leads the gallery.
   const [chosen, setChosen] = useState<Variant | undefined>(initial.variants[0]);
+  const [mode, setMode] = useState<"gallery" | "3d">("gallery");
 
   useEffect(() => {
     if (!descriptionHtml && initial.description) render(initial.description).then(setDescription, () => {});
@@ -45,8 +48,10 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
     );
   }, [initial.slug]);
 
-  const spin = spinFor(product, chosen);
+  const view = viewFor(product, chosen);
   const images = imagesFor(product, chosen);
+  // Without pictures, the 3D view is the gallery.
+  const in3d = view !== undefined && (mode === "3d" || images.length === 0);
 
   if (gone) {
     return (
@@ -59,12 +64,27 @@ export default function ProductView({ initial, descriptionHtml }: Props) {
   return (
     <article class="product">
       <div class="gallery">
-        {images.length > 0 || spin ? (
+        {view && images.length > 0 && (
+          <div class="view-switch" role="group" aria-label="Weergave">
+            <button type="button" aria-pressed={!in3d} onClick={() => setMode("gallery")}>
+              Galerij
+            </button>
+            <button type="button" aria-pressed={in3d} onClick={() => setMode("3d")}>
+              3D
+            </button>
+          </div>
+        )}
+        {in3d && view ? (
+          view.kind === "MODEL" ? (
+            <Model3D view={view} title={product.title} />
+          ) : (
+            <Orbit view={view} title={product.title} />
+          )
+        ) : images.length > 0 ? (
           <>
             {images.slice(0, 1).map((image) => (
               <img key={image.url} src={image.url} alt={image.alt ?? product.title} width={image.width} height={image.height} loading="eager" />
             ))}
-            {spin && <Spin spin={spin} title={product.title} />}
             {images.slice(1).map((image) => (
               <img key={image.url} src={image.url} alt={image.alt ?? product.title} width={image.width} height={image.height} loading="lazy" />
             ))}

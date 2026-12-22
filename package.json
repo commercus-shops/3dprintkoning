@@ -13,10 +13,12 @@
   },
   "dependencies": {
     "@astrojs/preact": "6.1.2",
-    "@commercus/storefront": "0.5.0",
+    "@commercus/storefront": "0.6.0",
+    "@google/model-viewer": "4.4.0",
     "astro": "7.4.7",
     "marked": "16.4.2",
-    "preact": "10.29.8"
+    "preact": "10.29.8",
+    "three": "0.183.2"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
