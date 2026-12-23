@@ -22,7 +22,7 @@ function paint(viewer: ModelViewer | null, colour: string | null | undefined) {
 
 /**
  * A 3D model the visitor turns and zooms: Google's `<model-viewer>`, loaded only once the visitor asks
- * for the 3D view, as it is the largest script on the page.
+ * for the 3D view, as it is the largest script on the page. The view's still shows until the model does.
  */
 export default function Model3D({ view, title }: Props) {
   const host = useRef<HTMLDivElement>(null);
@@ -69,6 +69,7 @@ export default function Model3D({ view, title }: Props) {
 
   return (
     <div class="model3d" ref={host}>
+      {state !== "shown" && view.still && <img class="view-still" src={view.still.url} alt="" />}
       {state === "loading" && <p class="view-note">3D-model laden…</p>}
       {state === "failed" && <p class="view-note">Het 3D-model kan hier niet worden getoond.</p>}
     </div>

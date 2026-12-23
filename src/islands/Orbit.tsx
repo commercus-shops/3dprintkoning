@@ -36,7 +36,7 @@ function load(url: string): Promise<void> {
  * A 3D view from pictures: rendered around the product in rows from low to high, turned through by
  * dragging (sideways around it, up and down over it), the arrow keys, and zoomed with the buttons, a
  * pinch or ctrl and the wheel. No model leaves the shop: only pictures. The row it starts on loads
- * first, the others once the visitor moves.
+ * first, the others once the visitor moves; until then the view's still shows.
  */
 export default function Orbit({ view, title }: Props) {
   const rows = view.files;
@@ -144,6 +144,7 @@ export default function Orbit({ view, title }: Props) {
           transform: `scale(${zoom})`,
         }}
       />
+      {!file && view.still && <img class="view-still" src={view.still.url} alt="" draggable={false} />}
       {!file && <p class="view-note">Laden…</p>}
       <div class="orbit-zoom">
         <button type="button" aria-label="Inzoomen" disabled={zoom >= ZOOM.max} onClick={() => zoomTo(zoom + ZOOM.step)}>
