@@ -76,8 +76,14 @@ de galerij een schakelaar "Galerij" / "3D":
 
 - **Een 3D-model** (`kind: "MODEL"`): het eiland `Model3D` toont het GLB-bestand met Googles
   `<model-viewer>`, in de kleur van de variant (`view.colour`). Dat script is groot (zo'n 290 kB) en
-  wordt pas geladen als de bezoeker "3D" kiest.
+  wordt pas geladen als de bezoeker "3D" kiest, net als het model zelf, dat enkele MB's kan zijn.
 - **Rondom gefotografeerd** (`kind: "ORBIT"`): het eiland `Orbit` toont rijen beelden van laag naar
   hoog, elke rij één WebP met `view.columns` vierkante beelden naast elkaar. Slepen draait het product
   rond en kantelt het; zoomen kan met de knoppen, knijpen of ctrl en het scrollwiel. De rij waarop hij
   begint laadt eerst, de rest zodra de bezoeker beweegt.
+
+Een 3D-weergave kan een stilstaand beeld hebben (`view.still`). Dat staat niet in `product.images`.
+`ProductView` toont het bij een product zonder afbeeldingen, met de knop "Bekijk in 3D" erop, en
+`Model3D` en `Orbit` tonen het tot de weergave geladen is. In een productlijst is het de `image` van een
+product zonder afbeeldingen. Heeft het product geen afbeeldingen en ook geen stilstaand beeld, dan
+opent de pagina meteen in 3D.
