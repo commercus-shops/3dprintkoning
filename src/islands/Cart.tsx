@@ -33,8 +33,13 @@ export default function Cart() {
           {cart.lines.map((line) => (
             <tr key={line.id}>
               <td>
-                {line.productTitle ?? "Artikel"} {line.variantTitle && <small>{line.variantTitle}</small>}
-                {line.problem && <div class="problem">{problems[line.problem]}{line.available != null && ` (nog ${line.available})`}</div>}
+                <div class="article">
+                  {line.imageUrl && <img src={line.imageUrl} alt="" width={64} height={64} />}
+                  <div>
+                    {line.productTitle ?? "Artikel"} {line.variantTitle && <small>{line.variantTitle}</small>}
+                    {line.problem && <div class="problem">{problems[line.problem]}{line.available != null && ` (nog ${line.available})`}</div>}
+                  </div>
+                </div>
               </td>
               <td>
                 <input type="number" min={0} max={99} value={line.quantity} aria-label="Aantal"
