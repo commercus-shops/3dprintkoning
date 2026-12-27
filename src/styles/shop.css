@@ -223,3 +223,11 @@ table.lines td:first-child small { display: block; color: var(--muted); }
   header.site nav { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Links and filters a thumb can hit. Fields at 1rem: an iPhone zooms the page in on smaller text. */
+@media (max-width: 760px) {
+  header.site nav a:not(.cart), footer.site nav a { padding-block: 0.65rem; }
+  footer.site nav { row-gap: 0; flex-wrap: wrap; }
+  .filters .choice { padding: 0.55rem 0; }
+  .range-fields input[type="number"] { font-size: 1rem; min-height: 2.75rem; }
+}
