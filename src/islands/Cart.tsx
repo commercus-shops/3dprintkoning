@@ -27,7 +27,7 @@ export default function Cart() {
 
   return (
     <div class="cart-panel">
-      <div class="cart-table-wrap"><table class="lines">
+      <div class="cart-table-wrap"><table class="lines cart-lines">
         <thead><tr><th>Artikel</th><th>Aantal</th><th class="amount">Bedrag</th><th /></tr></thead>
         <tbody>
           {cart.lines.map((line) => (

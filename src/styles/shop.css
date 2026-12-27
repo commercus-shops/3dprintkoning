@@ -184,6 +184,18 @@ table.lines .article { display: flex; flex-wrap: wrap; gap: .75rem; align-items:
 table.lines .article > div { flex: 1 1 6rem; min-width: 0; }
 table.lines .article img { flex: none; width: 4rem; height: 4rem; object-fit: cover; border-radius: calc(var(--radius) / 2); }
 table.lines td:first-child small { display: block; color: var(--muted); }
+/* On a phone a cart line takes two rows: the article, then its number, "Verwijderen" and the amount. */
+@media (max-width: 40rem) {
+  table.cart-lines, table.cart-lines tbody, table.cart-lines tfoot { display: block; }
+  table.cart-lines thead { display: none; }
+  table.cart-lines tr { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+  table.cart-lines th, table.cart-lines td { padding: 0; border: 0; }
+  table.cart-lines td:first-child { grid-column: 1 / -1; }
+  table.cart-lines tbody td.amount { grid-area: 2 / 3; }
+  table.cart-lines tfoot th:first-child { grid-column: 1 / 3; }
+  table.cart-lines tfoot th:last-child { display: none; }
+  table.cart-lines input { width: 4rem; }
+}
 .draft { padding: .75rem 1rem; background: #fff1ca; border-radius: var(--radius); }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 2rem); }
