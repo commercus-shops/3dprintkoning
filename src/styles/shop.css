@@ -180,6 +180,9 @@ table.lines { width: 100%; margin: 1rem 0; border-collapse: collapse; }
 table.lines th, table.lines td { padding: .75rem .5rem; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
 table.lines .amount { text-align: right; white-space: nowrap; }
 table.lines input { width: 4.5rem; min-width: 0; }
+table.lines .article { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+table.lines .article > div { flex: 1 1 6rem; min-width: 0; }
+table.lines .article img { flex: none; width: 4rem; height: 4rem; object-fit: cover; border-radius: calc(var(--radius) / 2); }
 table.lines td:first-child small { display: block; color: var(--muted); }
 .draft { padding: .75rem 1rem; background: #fff1ca; border-radius: var(--radius); }
 @media (max-width: 760px) {
